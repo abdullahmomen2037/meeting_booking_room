@@ -186,23 +186,6 @@ export function HomeScreen({ situation = "normal" }: { situation?: HomeScreenSit
                     <h1 className="ds-h1" style={{ marginTop: "8px" }}>{t("home.title")}</h1>
                     <p className="ds-muted" style={{ margin: "6px 0 0", fontSize: "17px" }}>{t("home.lead")}</p>
                   </div>
-                  <div className="rooms-dateline" style={{ flexWrap: "nowrap", alignItems: "center" }}>
-                    <button hidden className="rooms-arrow" type="button" aria-label="The day before">
-                      {" "}
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75">
-                        <path d="m15 6-6 6 6 6" />
-                      </svg>
-                      {" "}
-                    </button>
-                    {" "}
-                    <button hidden className="rooms-arrow" type="button" aria-label="The day after">
-                      {" "}
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75">
-                        <path d="m9 6 6 6-6 6" />
-                      </svg>
-                      {" "}
-                    </button>
-                  </div>
                 </div>
               </div>
             </section>
