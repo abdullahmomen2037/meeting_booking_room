@@ -1,0 +1,20 @@
+{
+  "project": {
+    "tenantId": "Pe860b916d37e4893914ce21b3924c76f",
+    "apiUrl": "https://dev-api.blocksdevelopers.com",
+    "appDomain": ""
+  },
+  "data": {
+    "schemas": "blocks/data/schemas",
+    "rules": "blocks/data/rules.json"
+  },
+  "localization": {
+    "dictionaries": "blocks/localization"
+  },
+  "instance": {
+    "name": "selise-cloud",
+    "apiBaseUrl": "https://dev-api.blocksdevelopers.com",
+    "apiKey": "f080a1bea04280a72149fd689d50a48c",
+    "osBaseUrl": "https://os.seliseblocks.com"
+  }
+}

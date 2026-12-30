@@ -1,0 +1,68 @@
+/* Ported by Studio from the agreed design .studio/designs/screens/home.html: its own CSS, as drawn, applied only inside
+   this screen. Change nothing here; the build flattens the wrapper for every browser. */
+:where(.studio-screen-home) {
+  /* Chairs: day diary. Serif masthead, quiet ink, one accent for 'now'. */
+  .rooms-head { background: hsl(var(--main-pale)); border-bottom: 1px solid hsl(var(--border)); }
+  .rooms-head .ds-page { padding-top: calc(32px * var(--space-scale, 1)); padding-bottom: calc(24px * var(--space-scale, 1)); }
+  .rooms-dateline { display: flex; align-items: baseline; gap: calc(12px * var(--space-scale, 1)); flex-wrap: wrap; }
+  .rooms-eyebrow { font-family: var(--font-sans); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: hsl(var(--primary-text)); font-weight: 600; }
+  .rooms-head h1 { font-family: var(--font-heading); letter-spacing: -0.02em; }
+  .rooms-arrow { display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid hsl(var(--border)); background: hsl(var(--card)); color: hsl(var(--foreground)); border-radius: var(--radius-button); cursor: pointer; }
+  .rooms-arrow svg { width: 18px; height: 18px; }
+
+  .rooms-body { display: grid; gap: calc(32px * var(--space-scale, 1)); grid-template-columns: 1fr; padding-top: calc(32px * var(--space-scale, 1)); padding-bottom: calc(64px * var(--space-scale, 1)); }
+  @media (min-width: 900px) {
+    .rooms-body { grid-template-columns: minmax(0, 1fr) 264px; align-items: start; }
+  }
+  .rooms-main { min-width: 0; }
+
+  .rooms-form-wrap { border: 1px solid hsl(var(--border)); background: hsl(var(--card)); padding: calc(24px * var(--space-scale, 1)); border-radius: var(--radius); }
+  .rooms-form-title { font-family: var(--font-heading); font-size: 20px; margin: 0 0 calc(4px * var(--space-scale, 1)); letter-spacing: -0.01em; }
+  .rooms-form-note { color: hsl(var(--muted-foreground)); font-family: var(--font-sans); font-size: 14px; margin: 0 0 calc(16px * var(--space-scale, 1)); }
+  .rooms-form { max-width: none; }
+  .rooms-form .ds-form-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: calc(12px * var(--space-scale, 1)); }
+  @media (max-width: 560px) { .rooms-form .ds-form-row { grid-template-columns: 1fr; } }
+
+  /* Day diary rail */
+  .rooms-rail { display: grid; gap: calc(24px * var(--space-scale, 1)); }
+  .rooms-mini { border: 1px solid hsl(var(--border)); background: hsl(var(--card)); padding: calc(16px * var(--space-scale, 1)); border-radius: var(--radius); }
+  .rooms-mini-head { font-family: var(--font-sans); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; color: hsl(var(--muted-foreground)); margin-bottom: calc(12px * var(--space-scale, 1)); }
+  .rooms-mini table { width: 100%; border-collapse: collapse; font-family: var(--font-sans); font-size: 12px; }
+  .rooms-mini th { font-weight: 600; color: hsl(var(--muted-foreground)); text-transform: uppercase; letter-spacing: 0.06em; font-size: 10px; padding: 4px 0; text-align: center; }
+  .rooms-mini td { text-align: center; padding: 4px 0; color: hsl(var(--foreground)); height: 26px; }
+  .rooms-mini td.rooms-out { color: hsl(var(--muted-foreground)); }
+  .rooms-mini td.rooms-today span { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); font-weight: 600; }
+  .rooms-mini td.rooms-booked span { box-shadow: inset 0 -2px 0 hsl(var(--primary)); }
+
+  .rooms-queue { border-top: 1px solid hsl(var(--border)); padding-top: calc(16px * var(--space-scale, 1)); }
+  .rooms-queue h2 { font-family: var(--font-sans); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; color: hsl(var(--muted-foreground)); margin: 0 0 calc(12px * var(--space-scale, 1)); }
+  .rooms-queue ul { list-style: none; margin: 0; padding: 0; display: grid; gap: calc(8px * var(--space-scale, 1)); }
+  .rooms-queue li { display: flex; align-items: baseline; gap: calc(8px * var(--space-scale, 1)); font-family: var(--font-sans); font-size: 13px; }
+  .rooms-queue li .rooms-q-time { font-variant-numeric: tabular-nums; color: hsl(var(--primary-text)); font-weight: 600; white-space: nowrap; }
+  .rooms-queue li .rooms-q-name { color: hsl(var(--foreground)); }
+  .rooms-queue li .rooms-q-room { color: hsl(var(--muted-foreground)); margin-left: auto; white-space: nowrap; font-size: 12px; }
+
+  /* Diary list */
+  .rooms-filter { display: flex; align-items: center; gap: calc(8px * var(--space-scale, 1)); flex-wrap: wrap; margin-bottom: calc(8px * var(--space-scale, 1)); }
+  .rooms-day { border-top: 1px solid hsl(var(--border)); padding-top: calc(16px * var(--space-scale, 1)); margin-top: calc(24px * var(--space-scale, 1)); }
+  .rooms-day:first-of-type { margin-top: 0; }
+  .rooms-day-head { display: flex; align-items: baseline; gap: calc(12px * var(--space-scale, 1)); margin-bottom: calc(12px * var(--space-scale, 1)); }
+  .rooms-day-head h2 { font-family: var(--font-heading); font-size: 22px; margin: 0; letter-spacing: -0.01em; font-weight: 600; }
+  .rooms-day-head .rooms-day-count { font-family: var(--font-sans); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: hsl(var(--muted-foreground)); }
+  .rooms-day-rows { display: grid; gap: calc(8px * var(--space-scale, 1)); }
+  .rooms-slot { display: grid; grid-template-columns: 112px minmax(0, 1fr) auto; gap: calc(16px * var(--space-scale, 1)); align-items: center; padding: calc(12px * var(--space-scale, 1)) calc(12px * var(--space-scale, 1)); background: hsl(var(--main-pale)); border-left: 3px solid hsl(var(--primary)); border-radius: 0 var(--radius) var(--radius) 0; }
+  .rooms-slot.is-now { background: hsl(var(--primary) / 0.14); border-left-color: hsl(var(--primary)); }
+  .rooms-slot-time { font-family: var(--font-sans); font-size: 13px; font-variant-numeric: tabular-nums; color: hsl(var(--foreground)); white-space: nowrap; font-weight: 600; }
+  .rooms-slot-body { min-width: 0; }
+  .rooms-slot-name { font-family: var(--font-heading); font-size: 17px; color: hsl(var(--foreground)); display: block; overflow-wrap: anywhere; }
+  .rooms-slot-room { font-family: var(--font-sans); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: hsl(var(--muted-foreground)); }
+  .rooms-slot-end { display: flex; align-items: center; gap: calc(8px * var(--space-scale, 1)); }
+  @media (max-width: 560px) {
+    .rooms-slot { grid-template-columns: minmax(0, 1fr) auto; row-gap: calc(4px * var(--space-scale, 1)); }
+    .rooms-slot-time { grid-column: 1 / -1; }
+  }
+  .rooms-foot-note { font-family: var(--font-sans); font-size: 13px; color: hsl(var(--muted-foreground)); margin-top: calc(24px * var(--space-scale, 1)); border-top: 1px solid hsl(var(--border)); padding-top: calc(12px * var(--space-scale, 1)); }
+
+  .rooms-list-head { display: flex; align-items: baseline; justify-content: space-between; gap: calc(12px * var(--space-scale, 1)); margin: 0 0 8px; flex-wrap: wrap; }
+  .rooms-list-head h2 { font-family: var(--font-heading); font-size: 26px; letter-spacing: -0.01em; margin: 0; }
+}

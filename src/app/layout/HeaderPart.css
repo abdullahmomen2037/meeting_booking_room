@@ -1,0 +1,14 @@
+/* Ported by Studio from the agreed design .studio/designs/parts/header.html: its own CSS, as drawn, applied only inside
+   this shared part. Change nothing here; the build flattens the wrapper for every browser. */
+:where(.studio-part-header) {
+  .bf-header-bar { display: flex; align-items: center; gap: calc(16px * var(--space-scale, 1)); min-height: 64px; }
+  .bf-brand-text { font-family: var(--font-heading); font-weight: 600; letter-spacing: -0.01em; font-size: 20px; }
+  .bf-account-summary { display: inline-flex; align-items: center; gap: calc(8px * var(--space-scale, 1)); cursor: pointer; list-style: none; padding: calc(4px * var(--space-scale, 1)); border-radius: var(--radius-button); }
+  .bf-account-summary::-webkit-details-marker { display: none; }
+  .bf-account-summary:hover { background: hsl(var(--muted) / 0.6); }
+  .bf-account-name { font-family: var(--font-sans); font-size: 15px; color: hsl(var(--foreground)); white-space: nowrap; }
+  .bf-menu-head { padding: calc(8px * var(--space-scale, 1)) calc(12px * var(--space-scale, 1)); border-bottom: 1px solid hsl(var(--border)); margin-bottom: calc(4px * var(--space-scale, 1)); }
+  .bf-menu-head b { display: block; font-size: 14px; color: hsl(var(--foreground)); }
+  .bf-menu-head span { display: block; font-size: 13px; color: hsl(var(--muted-foreground)); }
+  .bf-narrow-switches { display: flex; align-items: center; gap: calc(12px * var(--space-scale, 1)); padding: calc(8px * var(--space-scale, 1)) calc(12px * var(--space-scale, 1)); border-top: 1px solid hsl(var(--border)); margin-top: calc(4px * var(--space-scale, 1)); }
+}

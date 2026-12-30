@@ -1,0 +1,7 @@
+/* Ported by Studio from the agreed design .studio/designs/parts/footer.html: its own CSS, as drawn, applied only inside
+   this shared part. Change nothing here; the build flattens the wrapper for every browser. */
+:where(.studio-part-footer) {
+  .bf-foot { display: flex; align-items: center; gap: calc(16px * var(--space-scale, 1)); padding-top: calc(24px * var(--space-scale, 1)); padding-bottom: calc(24px * var(--space-scale, 1)); flex-wrap: wrap; }
+  .bf-foot-text { font-family: var(--font-sans); font-size: 14px; color: hsl(var(--muted-foreground)); margin: 0; }
+  .bf-foot-name { font-family: var(--font-heading); font-size: 16px; color: hsl(var(--foreground)); margin: 0 0 calc(2px * var(--space-scale, 1)); }
+}

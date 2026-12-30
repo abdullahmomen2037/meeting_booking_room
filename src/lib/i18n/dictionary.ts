@@ -1,0 +1,31 @@
+export const defaultDictionary = {
+  "app.name": "Brownfield test rooms",
+  "nav.main": "Main",
+  "nav.profile": "Profile",
+  "nav.logout": "Sign out",
+  "auth.welcome": "Sign in to Brownfield test rooms",
+  "auth.subtitle": "",
+  "auth.note": "You sign in on a secure page and come straight back.",
+  "auth.continue": "Sign in",
+  "auth.redirecting": "Opening sign-in",
+  "auth.notConfigured": "Sign-in isn't set up yet.",
+  "auth.failedTitle": "You're not signed in",
+  "auth.failed": "Sign-in didn't work. Please try again.",
+  "auth.back": "Back to sign in",
+  "theme.label": "Colour mode",
+  "theme.light": "Light",
+  "theme.dark": "Dark",
+  "theme.auto": "Auto",
+  "common.save": "Save",
+  "common.cancel": "Cancel",
+  "common.delete": "Delete",
+  "profile.title": "Your profile",
+  "profile.failed": "Your profile didn't load. Refresh the page to try again.",
+  "error.title": "Something went wrong",
+  "error.message": "This page didn't load. Go back to the start and try again.",
+  "notFound.title": "There's no page here",
+  "notFound.message": "The address may be old or mistyped.",
+  "notFound.home": "Go to the start"
+} as const;
+
+export type TranslationKey = keyof typeof defaultDictionary;
