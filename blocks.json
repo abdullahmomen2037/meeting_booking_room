@@ -16,5 +16,11 @@
     "apiBaseUrl": "https://dev-api.blocksdevelopers.com",
     "apiKey": "f080a1bea04280a72149fd689d50a48c",
     "osBaseUrl": "https://os.seliseblocks.com"
+  },
+  "repo": {
+    "branch": "main",
+    "fullName": "abdullahmomen2037/meeting_booking_room",
+    "provider": "github",
+    "url": "https://github.com/abdullahmomen2037/meeting_booking_room"
   }
 }
