@@ -4,6 +4,8 @@
 // then `git diff` shows what to carry over.
 import "./HomeScreen.css";
 import { useT } from "../../lib/i18n/LocalizationProvider";
+import { BookingForm } from "./booking/BookingForm";
+import { BookingRail } from "./booking/BookingRail";
 
 /** The situations the design shows: the screen as it usually is, then each one drawn. Show the one the real data or request is in. */
 export type HomeScreenSituation = "normal" | "empty" | "error" | "overlap" | "missing-name" | "missing-times" | "past-date" | "end-before-start";
@@ -210,43 +212,7 @@ export function HomeScreen({ situation = "normal" }: { situation?: HomeScreenSit
                   <section className="rooms-form-wrap" aria-labelledby="rooms-form-title">
                     <h2 className="rooms-form-title" id="rooms-form-title">Book a room</h2>
                     <p className="rooms-form-note">A booking in a room that is already taken is turned down. Rooms touch: one may start at the minute another ends.</p>
-                    <form className="ds-form rooms-form">
-                      <div className="ds-field">
-                        <label className="ds-label" htmlFor="what">What is it for?</label>
-                        {" "}
-                        <input className="ds-input" id="what" type="text" placeholder="Weekly planning" autoComplete="off" />
-                      </div>
-                      <div className="ds-form-row">
-                        <div className="ds-field">
-                          <label className="ds-label" htmlFor="room">Room</label>
-                          <select className="ds-select" id="room" defaultValue="Garden">
-                            <option>Garden</option>
-                            <option>Library</option>
-                            <option>Studio</option>
-                          </select>
-                        </div>
-                        <div className="ds-field">
-                          <label className="ds-label" htmlFor="date">Date</label>
-                          {" "}
-                          <input className="ds-input" id="date" type="date" defaultValue="2026-12-31" min="2026-12-30" />
-                        </div>
-                      </div>
-                      <div className="ds-form-row">
-                        <div className="ds-field">
-                          <label className="ds-label" htmlFor="from">From</label>
-                          {" "}
-                          <input className="ds-input" id="from" type="time" defaultValue="09:00" />
-                        </div>
-                        <div className="ds-field">
-                          <label className="ds-label" htmlFor="to">To</label>
-                          {" "}
-                          <input className="ds-input" id="to" type="time" defaultValue="10:00" />
-                        </div>
-                      </div>
-                      <div className="ds-form-actions">
-                        <button className="ds-btn" type="submit">Book</button>
-                      </div>
-                    </form>
+                    <BookingForm />
                   </section>
                   <section className="ds-section" aria-labelledby="rooms-list-title">
                     <div className="rooms-list-head">
@@ -416,97 +382,7 @@ export function HomeScreen({ situation = "normal" }: { situation?: HomeScreenSit
                     <p className="rooms-foot-note">Bookings that touch do not overlap. Cancel a booking to free the room, then book the time again.</p>
                   </section>
                 </div>
-                <aside className="rooms-rail" aria-label="The month and today's rooms">
-                  <div className="rooms-mini">
-                    <div className="rooms-mini-head">December 2026</div>
-                    <table>
-                      <thead>
-                        <tr>
-                          <th>M</th>
-                          <th>T</th>
-                          <th>W</th>
-                          <th>T</th>
-                          <th>F</th>
-                          <th>S</th>
-                          <th>S</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        <tr>
-                          <td className="rooms-out">30</td>
-                          <td>1</td>
-                          <td>2</td>
-                          <td>3</td>
-                          <td>4</td>
-                          <td>5</td>
-                          <td>6</td>
-                        </tr>
-                        <tr>
-                          <td>7</td>
-                          <td>8</td>
-                          <td>9</td>
-                          <td>10</td>
-                          <td>11</td>
-                          <td>12</td>
-                          <td>13</td>
-                        </tr>
-                        <tr>
-                          <td>14</td>
-                          <td>15</td>
-                          <td>16</td>
-                          <td>17</td>
-                          <td>18</td>
-                          <td>19</td>
-                          <td>20</td>
-                        </tr>
-                        <tr>
-                          <td>21</td>
-                          <td>22</td>
-                          <td>23</td>
-                          <td>24</td>
-                          <td>25</td>
-                          <td>26</td>
-                          <td>27</td>
-                        </tr>
-                        <tr>
-                          <td>28</td>
-                          <td>29</td>
-                          <td className="rooms-today">
-                            <span>30</span>
-                          </td>
-                          <td>31</td>
-                          <td className="rooms-out">1</td>
-                          <td className="rooms-out">2</td>
-                          <td className="rooms-out">3</td>
-                        </tr>
-                      </tbody>
-                    </table>
-                  </div>
-                  <div className="rooms-queue">
-                    <h2>Today's rooms</h2>
-                    <ul>
-                      <li>
-                        <span className="rooms-q-time">13:30</span>
-                        {" "}
-                        <span className="rooms-q-name" data-sample="">Press proofs with the printer</span>
-                        {" "}
-                        <span className="rooms-q-room" data-sample="">Studio</span>
-                      </li>
-                      <li>
-                        <span className="rooms-q-time">16:00</span>
-                        {" "}
-                        <span className="rooms-q-name" data-sample="">Handover with the new editor</span>
-                        {" "}
-                        <span className="rooms-q-room" data-sample="">Garden</span>
-                      </li>
-                      <li>
-                        <span className="rooms-q-time">all day</span>
-                        {" "}
-                        <span className="rooms-q-name">Library free</span>
-                      </li>
-                    </ul>
-                  </div>
-                </aside>
+                <BookingRail />
               </div>
             </div>
           </div>

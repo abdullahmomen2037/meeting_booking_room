@@ -30,7 +30,23 @@ export const defaultDictionary = {
   "notFound.home": "Go to the start",
   "home.dateline": "Wednesday 30 December 2026",
   "home.title": "Meeting room bookings",
-  "home.lead": "Book a room and see what is coming up."
+  "home.lead": "Book a room and see what is coming up.",
+  "rail.label": "The month and today's rooms",
+  "rail.today": "Today's rooms",
+  "rail.allDay": "all day",
+  "rail.free": "{room} free",
+  "booking.what": "What is it for?",
+  "booking.whatPlaceholder": "Weekly planning",
+  "booking.room": "Room",
+  "booking.room.Garden": "Garden",
+  "booking.room.Library": "Library",
+  "booking.room.Studio": "Studio",
+  "booking.date": "Date",
+  "booking.from": "From",
+  "booking.to": "To",
+  "booking.book": "Book",
+  "booking.failed": "The booking could not be saved. Try again in a moment."
 } as const;
 
 export type TranslationKey = keyof typeof defaultDictionary;
+

@@ -1,0 +1,12 @@
+{
+  "schemaName": "Booking",
+  "collectionName": "Bookings",
+  "schemaType": 1,
+  "fields": [
+    { "name": "whatItIsFor", "type": "String", "isArray": false },
+    { "name": "room", "type": "String", "isArray": false },
+    { "name": "date", "type": "String", "isArray": false },
+    { "name": "fromTime", "type": "String", "isArray": false },
+    { "name": "toTime", "type": "String", "isArray": false }
+  ]
+}
