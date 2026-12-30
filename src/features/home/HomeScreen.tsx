@@ -3,11 +3,13 @@
 // actions into it and change nothing visual. Studio writes it again only when the design is redrawn;
 // then `git diff` shows what to carry over.
 import "./HomeScreen.css";
+import { useT } from "../../lib/i18n/LocalizationProvider";
 
 /** The situations the design shows: the screen as it usually is, then each one drawn. Show the one the real data or request is in. */
 export type HomeScreenSituation = "normal" | "empty" | "error" | "overlap" | "missing-name" | "missing-times" | "past-date" | "end-before-start";
 
 export function HomeScreen({ situation = "normal" }: { situation?: HomeScreenSituation; onNavigate?: (path: string) => void }) {
+  const { t } = useT();
   return (
     <div className="studio-screen-home" style={{ display: "contents" }}>
       <main data-screen="home">
@@ -18,10 +20,10 @@ export function HomeScreen({ situation = "normal" }: { situation?: HomeScreenSit
                 <div className="ds-page-head">
                   <div>
                     <div className="rooms-dateline">
-                      <span className="rooms-eyebrow">Wednesday 30 December 2026</span>
+                      <span className="rooms-eyebrow">{t("home.dateline")}</span>
                     </div>
-                    <h1 className="ds-h1" style={{ marginTop: "8px" }}>Meeting room bookings</h1>
-                    <p className="ds-muted" style={{ margin: "6px 0 0", fontSize: "17px" }}>Book a room and see what is coming up.</p>
+                    <h1 className="ds-h1" style={{ marginTop: "8px" }}>{t("home.title")}</h1>
+                    <p className="ds-muted" style={{ margin: "6px 0 0", fontSize: "17px" }}>{t("home.lead")}</p>
                   </div>
                 </div>
               </div>
@@ -177,10 +179,10 @@ export function HomeScreen({ situation = "normal" }: { situation?: HomeScreenSit
                 <div className="ds-page-head">
                   <div>
                     <div className="rooms-dateline">
-                      <span className="rooms-eyebrow">Wednesday 30 December 2026</span>
+                      <span className="rooms-eyebrow">{t("home.dateline")}</span>
                     </div>
-                    <h1 className="ds-h1" style={{ marginTop: "8px" }}>Meeting room bookings</h1>
-                    <p className="ds-muted" style={{ margin: "6px 0 0", fontSize: "17px" }}>Book a room and see what is coming up.</p>
+                    <h1 className="ds-h1" style={{ marginTop: "8px" }}>{t("home.title")}</h1>
+                    <p className="ds-muted" style={{ margin: "6px 0 0", fontSize: "17px" }}>{t("home.lead")}</p>
                   </div>
                   <div className="rooms-dateline" style={{ flexWrap: "nowrap", alignItems: "center" }}>
                     <button className="rooms-arrow" type="button" aria-label="The day before">

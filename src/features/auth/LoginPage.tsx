@@ -5,6 +5,7 @@ import { isLoginConfigured } from "../../lib/blocks/config";
 import { useT } from "../../lib/i18n/LocalizationProvider";
 import { Alert } from "../../shared/ui/Alert";
 import { ThemeSwitch } from "../theme/ThemeSwitch";
+import { useSignUpOpen } from "./useSignUpOpen";
 
 export function LoginPage({ returnTo }: { returnTo?: string }) {
   const { login } = useAuth();
@@ -12,6 +13,7 @@ export function LoginPage({ returnTo }: { returnTo?: string }) {
   const [failed, setFailed] = useState(false);
   const { t } = useT();
   const configured = isLoginConfigured();
+  const signUpOpen = useSignUpOpen();
 
   async function signIn() {
     setFailed(false);
@@ -26,23 +28,22 @@ export function LoginPage({ returnTo }: { returnTo?: string }) {
   }
 
   return (
-    <div className="sign-in">
-      <div className="sign-in-about">
-        <b className="sign-in-brand">{t("app.name")}</b>
-        <h1 className="sign-in-line">{t("auth.welcome")}</h1>
-        <p className="sign-in-lead">{t("auth.subtitle")}</p>
+    <main className="rooms-welcome">
+      <div className="rooms-welcome-head">
+        <span className="rooms-eyebrow">{t("app.name")}</span>
+        <h1 className="rooms-welcome-title">{t("auth.welcome")}</h1>
+        <p className="rooms-welcome-lead">{t("auth.subtitle")}</p>
       </div>
-      <main className="sign-in-main">
-        <div className="sign-in-top"><ThemeSwitch /></div>
-        <div className="sign-in-form">
-          <p className="sign-in-note">{t("auth.note")}</p>
+      <div className="rooms-welcome-body">
+        <div className="rooms-welcome-top"><ThemeSwitch /></div>
+        <div className="rooms-welcome-form">
           {!configured ? <Alert tone="warn">{t("auth.notConfigured")}</Alert> : null}
           {failed ? <div role="alert"><Alert tone="error">{t("auth.failed")}</Alert></div> : null}
-          <button type="button" className="ds-btn ds-btn-lg sign-in-button" disabled={!configured || pending} onClick={signIn}>
-            {pending ? t("auth.redirecting") : t("auth.continue")}
+          <button type="button" className="ds-btn ds-btn-lg rooms-welcome-button" disabled={!configured || pending} onClick={signIn}>
+            {pending ? t("auth.redirecting") : signUpOpen ? t("auth.continueSignUp") : t("auth.continue")}
           </button>
         </div>
-      </main>
-    </div>
+      </div>
+    </main>
   );
 }

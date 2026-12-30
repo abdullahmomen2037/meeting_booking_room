@@ -1,16 +1,15 @@
 export const defaultDictionary = {
-  "app.name": "Brownfield test rooms",
+  "app.name": "Meeting room bookings",
   "nav.main": "Main",
   "nav.profile": "Profile",
   "nav.logout": "Sign out",
-  "auth.welcome": "Sign in to Brownfield test rooms",
-  "auth.subtitle": "",
-  "auth.note": "You sign in on a secure page and come straight back.",
+  "auth.welcome": "Meeting room bookings",
+  "auth.subtitle": "Book a room and see what is coming up.",
   "auth.continue": "Sign in",
+  "auth.continueSignUp": "Sign in or create an account",
   "auth.redirecting": "Opening sign-in",
   "auth.notConfigured": "Sign-in isn't set up yet.",
-  "auth.failedTitle": "You're not signed in",
-  "auth.failed": "Sign-in didn't work. Please try again.",
+  "auth.failed": "Sign-in couldn't be opened. Please try again.",
   "auth.back": "Back to sign in",
   "theme.label": "Colour mode",
   "theme.light": "Light",
@@ -19,13 +18,19 @@ export const defaultDictionary = {
   "common.save": "Save",
   "common.cancel": "Cancel",
   "common.delete": "Delete",
+  "account.menu": "Account menu",
+  "account.openMenu": "Open the menu",
+  "account.loading": "Loading",
   "profile.title": "Your profile",
   "profile.failed": "Your profile didn't load. Refresh the page to try again.",
   "error.title": "Something went wrong",
   "error.message": "This page didn't load. Go back to the start and try again.",
   "notFound.title": "There's no page here",
   "notFound.message": "The address may be old or mistyped.",
-  "notFound.home": "Go to the start"
+  "notFound.home": "Go to the start",
+  "home.dateline": "Wednesday 30 December 2026",
+  "home.title": "Meeting room bookings",
+  "home.lead": "Book a room and see what is coming up."
 } as const;
 
 export type TranslationKey = keyof typeof defaultDictionary;

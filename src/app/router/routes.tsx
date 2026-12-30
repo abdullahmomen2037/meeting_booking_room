@@ -1,14 +1,14 @@
 import { useEffect, useState } from "react";
 import { AppShell } from "../layout/AppShell";
-import { RedirectIfAuthenticated, RequireAuth } from "./guards";
+import { RequireAuth } from "./guards";
 import { CallbackPage } from "../../features/auth/CallbackPage";
 import { ErrorPage } from "../../features/auth/ErrorPage";
 import { LoginPage } from "../../features/auth/LoginPage";
 import { NotFoundPage } from "../../features/auth/NotFoundPage";
-import { ProfilePage } from "../../features/profile/ProfilePage";
+import { HomeScreen } from "../../features/home/HomeScreen";
 
 const protectedRoutes = {
-  "/": ProfilePage,
+  "/": HomeScreen,
   "/error": ErrorPage
 };
 
@@ -39,11 +39,7 @@ export function AppRouter() {
 
   if (path === "/login") {
     const returnTo = new URLSearchParams(search).get("returnTo") || undefined;
-    return (
-      <RedirectIfAuthenticated onNavigate={navigate}>
-        <LoginPage returnTo={returnTo} />
-      </RedirectIfAuthenticated>
-    );
+    return <LoginPage returnTo={returnTo} />;
   }
 
   const Page = protectedRoutes[path as keyof typeof protectedRoutes];
@@ -54,7 +50,7 @@ export function AppRouter() {
   return (
     <RequireAuth currentPath={path} onNavigate={navigate}>
       <AppShell activePath={path} onNavigate={navigate}>
-        <Page />
+        <Page onNavigate={navigate} />
       </AppShell>
     </RequireAuth>
   );
