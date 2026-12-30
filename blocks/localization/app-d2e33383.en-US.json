@@ -31,7 +31,7 @@
   "home.dateline": "Wednesday 30 December 2026",
   "home.title": "Meeting room bookings",
   "home.lead": "Book a room and see what is coming up.",
-  "rail.label": "The month and today's rooms",
+  "rail.label": "The month",
   "rail.today": "Today's rooms",
   "rail.allDay": "all day",
   "rail.free": "{room} free",
@@ -45,5 +45,18 @@
   "booking.from": "From",
   "booking.to": "To",
   "booking.book": "Book",
-  "booking.failed": "The booking could not be saved. Try again in a moment."
+  "booking.failed": "The booking could not be saved. Try again in a moment.",
+  "list.formTitle": "Book a room",
+  "list.formNote": "A booking in a room that is already taken is turned down. Rooms touch: one may start at the minute another ends.",
+  "list.title": "Coming up",
+  "list.loading": "Loading the bookings.",
+  "list.failed": "The bookings could not be loaded. Try again in a moment.",
+  "list.retry": "Try again",
+  "list.empty": "No upcoming bookings. Book a room above to add the first one.",
+  "list.filterLabel": "Filter by room",
+  "list.allRooms": "All rooms",
+  "list.one": "{n} booking coming up",
+  "list.many": "{n} bookings coming up",
+  "list.cancel": "Cancel",
+  "list.footNote": "Touch is not an overlap: one booking may start at the minute another ends."
 }

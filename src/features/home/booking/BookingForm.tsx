@@ -1,11 +1,11 @@
 import { useState } from "react";
 import type { FormEvent } from "react";
 import { useT } from "../../../lib/i18n/LocalizationProvider";
-import { checkBooking, clashMessage, findClash, ROOMS, todayIso, tomorrowIso } from "./booking";
+import { checkBooking, clashMessage, dateValue, findClash, ROOMS, todayIso, tomorrowIso } from "./booking";
 import { bookingRecords } from "./bookingLocally";
-import type { Booking, BookingProblem } from "./booking";
+import type { Booking, BookingProblem, BookingRecord } from "./booking";
 
-export function BookingForm() {
+export function BookingForm({ onBooked }: { onBooked?: (record: BookingRecord) => void } = {}) {
   const { t } = useT();
   const [what, setWhat] = useState("");
   const [room, setRoom] = useState<string>("Garden");
@@ -19,8 +19,8 @@ export function BookingForm() {
   async function book(event: FormEvent) {
     event.preventDefault();
     setFailed(false);
-    const wanted: Booking = { whatItIsFor: what.trim(), room, date, fromTime: from, toTime: to };
-    const refusal = checkBooking(wanted, todayIso());
+    const wanted: Booking = { whatItIsFor: what.trim(), room, date: dateValue(date), fromTime: from, toTime: to };
+    const refusal = checkBooking({ ...wanted, date }, todayIso());
     if (refusal) {
       setProblem(refusal);
       return;
@@ -34,9 +34,10 @@ export function BookingForm() {
         setProblem({ situation: "overlap", message: clashMessage(wanted, clash) });
         return;
       }
-      await bookingRecords.create(wanted);
+      const id = await bookingRecords.create(wanted);
       setProblem(undefined);
       setWhat("");
+      onBooked?.({ ...wanted, ItemId: id });
     } catch (reason) {
       console.error("The booking could not be saved.", reason);
       setFailed(true);
