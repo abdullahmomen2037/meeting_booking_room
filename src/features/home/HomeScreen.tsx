@@ -77,13 +77,13 @@ export function HomeScreen({ situation = "normal" }: { situation?: HomeScreenSit
                       <h2 className="ds-h2" id="rooms-list-title-empty">Coming up</h2>
                     </div>
                     <div className="rooms-filter" role="group" aria-label="Filter by room">
-                      <button className="ds-chip" type="button" aria-pressed="true">All rooms</button>
+                      <button data-room-filter hidden className="ds-chip" style={{ display: "none" }} type="button" aria-pressed="true">All rooms</button>
                       {" "}
-                      <button className="ds-chip" type="button" aria-pressed="false">Garden</button>
+                      <button data-room-filter hidden className="ds-chip" style={{ display: "none" }} type="button" aria-pressed="false">Garden</button>
                       {" "}
-                      <button className="ds-chip" type="button" aria-pressed="false">Library</button>
+                      <button data-room-filter hidden className="ds-chip" style={{ display: "none" }} type="button" aria-pressed="false">Library</button>
                       {" "}
-                      <button className="ds-chip" type="button" aria-pressed="false">Studio</button>
+                      <button data-room-filter hidden className="ds-chip" style={{ display: "none" }} type="button" aria-pressed="false">Studio</button>
                     </div>
                     <div style={{ borderTop: "1px solid hsl(var(--border))", paddingTop: "calc(24px * var(--space-scale, 1))" }}>
                       <div className="ds-empty">
@@ -185,7 +185,7 @@ export function HomeScreen({ situation = "normal" }: { situation?: HomeScreenSit
                     <p className="ds-muted" style={{ margin: "6px 0 0", fontSize: "17px" }}>{t("home.lead")}</p>
                   </div>
                   <div className="rooms-dateline" style={{ flexWrap: "nowrap", alignItems: "center" }}>
-                    <button className="rooms-arrow" type="button" aria-label="The day before">
+                    <button hidden className="rooms-arrow" type="button" aria-label="The day before">
                       {" "}
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75">
                         <path d="m15 6-6 6 6 6" />
@@ -193,7 +193,7 @@ export function HomeScreen({ situation = "normal" }: { situation?: HomeScreenSit
                       {" "}
                     </button>
                     {" "}
-                    <button className="rooms-arrow" type="button" aria-label="The day after">
+                    <button hidden className="rooms-arrow" type="button" aria-label="The day after">
                       {" "}
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75">
                         <path d="m9 6 6 6-6 6" />
@@ -254,13 +254,13 @@ export function HomeScreen({ situation = "normal" }: { situation?: HomeScreenSit
                       <span className="rooms-day-count" style={{ fontFamily: "var(--font-sans)", fontSize: "12px", letterSpacing: "0.1em", textTransform: "uppercase", color: "hsl(var(--muted-foreground))" }} data-sample="">6 bookings</span>
                     </div>
                     <div className="rooms-filter" role="group" aria-label="Filter by room">
-                      <button className="ds-chip" type="button" aria-pressed="true">All rooms</button>
+                      <button data-room-filter hidden className="ds-chip" style={{ display: "none" }} type="button" aria-pressed="true">All rooms</button>
                       {" "}
-                      <button className="ds-chip" type="button" aria-pressed="false">Garden</button>
+                      <button data-room-filter hidden className="ds-chip" style={{ display: "none" }} type="button" aria-pressed="false">Garden</button>
                       {" "}
-                      <button className="ds-chip" type="button" aria-pressed="false">Library</button>
+                      <button data-room-filter hidden className="ds-chip" style={{ display: "none" }} type="button" aria-pressed="false">Library</button>
                       {" "}
-                      <button className="ds-chip" type="button" aria-pressed="false">Studio</button>
+                      <button data-room-filter hidden className="ds-chip" style={{ display: "none" }} type="button" aria-pressed="false">Studio</button>
                     </div>
                     <div className="rooms-day">
                       <div className="rooms-day-head">
@@ -279,9 +279,9 @@ export function HomeScreen({ situation = "normal" }: { situation?: HomeScreenSit
                             {" "}
                           </span>
                           {" "}
-                          <span className="rooms-slot-end">
+                          <span className="rooms-slot-end" hidden>
                             {" "}
-                            <button className="ds-btn ds-btn-ghost ds-btn-sm" type="button">Cancel</button>
+                            <button className="ds-btn ds-btn-ghost ds-btn-sm" type="button" data-cancel hidden style={{ display: "none" }}>Cancel</button>
                             {" "}
                           </span>
                         </div>
@@ -296,9 +296,9 @@ export function HomeScreen({ situation = "normal" }: { situation?: HomeScreenSit
                             {" "}
                           </span>
                           {" "}
-                          <span className="rooms-slot-end">
+                          <span className="rooms-slot-end" hidden>
                             {" "}
-                            <button className="ds-btn ds-btn-ghost ds-btn-sm" type="button">Cancel</button>
+                            <button className="ds-btn ds-btn-ghost ds-btn-sm" type="button" data-cancel hidden style={{ display: "none" }}>Cancel</button>
                             {" "}
                           </span>
                         </div>
@@ -321,9 +321,9 @@ export function HomeScreen({ situation = "normal" }: { situation?: HomeScreenSit
                             {" "}
                           </span>
                           {" "}
-                          <span className="rooms-slot-end">
+                          <span className="rooms-slot-end" hidden>
                             {" "}
-                            <button className="ds-btn ds-btn-ghost ds-btn-sm" type="button">Cancel</button>
+                            <button className="ds-btn ds-btn-ghost ds-btn-sm" type="button" data-cancel hidden style={{ display: "none" }}>Cancel</button>
                             {" "}
                           </span>
                         </div>
@@ -338,9 +338,9 @@ export function HomeScreen({ situation = "normal" }: { situation?: HomeScreenSit
                             {" "}
                           </span>
                           {" "}
-                          <span className="rooms-slot-end">
+                          <span className="rooms-slot-end" hidden>
                             {" "}
-                            <button className="ds-btn ds-btn-ghost ds-btn-sm" type="button">Cancel</button>
+                            <button className="ds-btn ds-btn-ghost ds-btn-sm" type="button" data-cancel hidden style={{ display: "none" }}>Cancel</button>
                             {" "}
                           </span>
                         </div>
@@ -355,9 +355,9 @@ export function HomeScreen({ situation = "normal" }: { situation?: HomeScreenSit
                             {" "}
                           </span>
                           {" "}
-                          <span className="rooms-slot-end">
+                          <span className="rooms-slot-end" hidden>
                             {" "}
-                            <button className="ds-btn ds-btn-ghost ds-btn-sm" type="button">Cancel</button>
+                            <button className="ds-btn ds-btn-ghost ds-btn-sm" type="button" data-cancel hidden style={{ display: "none" }}>Cancel</button>
                             {" "}
                           </span>
                         </div>
@@ -380,9 +380,9 @@ export function HomeScreen({ situation = "normal" }: { situation?: HomeScreenSit
                             {" "}
                           </span>
                           {" "}
-                          <span className="rooms-slot-end">
+                          <span className="rooms-slot-end" hidden>
                             {" "}
-                            <button className="ds-btn ds-btn-ghost ds-btn-sm" type="button">Cancel</button>
+                            <button className="ds-btn ds-btn-ghost ds-btn-sm" type="button" data-cancel hidden style={{ display: "none" }}>Cancel</button>
                             {" "}
                           </span>
                         </div>
@@ -405,9 +405,9 @@ export function HomeScreen({ situation = "normal" }: { situation?: HomeScreenSit
                             {" "}
                           </span>
                           {" "}
-                          <span className="rooms-slot-end">
+                          <span className="rooms-slot-end" hidden>
                             {" "}
-                            <button className="ds-btn ds-btn-ghost ds-btn-sm" type="button">Cancel</button>
+                            <button className="ds-btn ds-btn-ghost ds-btn-sm" type="button" data-cancel hidden style={{ display: "none" }}>Cancel</button>
                             {" "}
                           </span>
                         </div>
